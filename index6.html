@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Ali Emad Smart Tools</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#4facfe,#00f2fe,#43e97b);
+background-size:400% 400%;
+animation:bgmove 12s infinite alternate;
+text-align:center;
+overflow-x:hidden;
+}
+
+@keyframes bgmove{
+0%{background-position:0% 50%;}
+100%{background-position:100% 50%;}
+}
+
+.start{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+transition:0.6s;
+}
+
+.start h1{
+font-size:70px;
+margin-bottom:10px;
+}
+
+.users{
+font-size:18px;
+margin-bottom:30px;
+}
+
+.start button{
+padding:14px 45px;
+font-size:20px;
+border:none;
+border-radius:40px;
+background:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+.start button:hover{
+transform:scale(1.1);
+}
+
+.fadeOut{
+opacity:0;
+transform:scale(1.2);
+}
+
+.app{
+opacity:0;
+transform:translateY(30px);
+transition:0.6s;
+}
+
+.showApp{
+opacity:1;
+transform:translateY(0);
+}
+
+.card{
+width:430px;
+margin:40px auto;
+padding:25px;
+border-radius:20px;
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(10px);
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.menu button{
+padding:10px 20px;
+margin:5px;
+border:none;
+border-radius:10px;
+background:#4facfe;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+.menu button:hover{
+transform:scale(1.1);
+}
+
+.section{
+display:none;
+margin-top:20px;
+}
+
+#display{
+width:95%;
+padding:15px;
+font-size:22px;
+border-radius:10px;
+border:none;
+text-align:right;
+margin-bottom:10px;
+}
+
+.calculator{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+}
+
+.calculator button{
+padding:15px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#00c6ff;
+color:white;
+cursor:pointer;
+transition:0.2s;
+}
+
+.calculator button:hover{
+transform:scale(1.15);
+background:#0072ff;
+}
+
+input,select{
+padding:10px;
+margin:10px;
+width:80%;
+border-radius:8px;
+border:none;
+}
+
+.icon{
+font-size:20px;
+margin-right:6px;
+}
+
+.darkBtn{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+border-radius:8px;
+background:black;
+color:white;
+cursor:pointer;
+}
+
+.dark{
+background:#111;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="start" id="start">
+
+<h1>Welcome</h1>
+
+<div class="users">
+
+<i class="fa-brands fa-instagram"></i> up.x10<br>
+<i class="fa-brands fa-telegram"></i> up_x1<br>
+<i class="fa-brands fa-tiktok"></i> up.x1
+
+</div>
+
+<button onclick="startApp()">Start</button>
+
+</div>
+
+
+<div class="app" id="app">
+
+<div class="card">
+
+<h2>Smart Tools</h2>
+<p>Created by Ali Emad :3</p>
+
+<div class="menu">
+
+<button onclick="showCalc()">
+<i class="fa-solid fa-calculator icon"></i>Calculator
+</button>
+
+<button onclick="showConv()">
+<i class="fa-solid fa-money-bill-transfer icon"></i>Converter
+</button>
+
+</div>
+
+
+<div id="calc" class="section">
+
+<input id="display" disabled>
+
+<div class="calculator">
+
+<button onclick="press('7')">7</button>
+<button onclick="press('8')">8</button>
+<button onclick="press('9')">9</button>
+<button onclick="press('/')">÷</button>
+
+<button onclick="press('4')">4</button>
+<button onclick="press('5')">5</button>
+<button onclick="press('6')">6</button>
+<button onclick="press('*')">×</button>
+
+<button onclick="press('1')">1</button>
+<button onclick="press('2')">2</button>
+<button onclick="press('3')">3</button>
+<button onclick="press('-')">-</button>
+
+<button onclick="press('0')">0</button>
+<button onclick="press('.')">.</button>
+<button onclick="calculate()">=</button>
+<button onclick="press('+')">+</button>
+
+<button onclick="square()">x²</button>
+<button onclick="sqrt()">√</button>
+<button onclick="percent()">%</button>
+<button onclick="clearDisplay()">C</button>
+
+</div>
+
+</div>
+
+
+<div id="conv" class="section">
+
+<h3><i class="fa-solid fa-coins"></i> Currency Converter</h3>
+
+<input type="number" id="amount" placeholder="Enter amount">
+
+<select id="type">
+
+<option value="iqd_usd">IQD ➜ USD</option>
+<option value="usd_iqd">USD ➜ IQD</option>
+
+</select>
+
+<br>
+
+<button onclick="convert()">Convert</button>
+
+<h3 id="result"></h3>
+
+</div>
+<button class="darkBtn" onclick="darkMode()">
+<i class="fa-solid fa-moon"></i> Dark Mode
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+function startApp(){
+
+let start=document.getElementById("start");
+
+start.classList.add("fadeOut");
+
+setTimeout(()=>{
+start.style.display="none";
+let app=document.getElementById("app");
+app.style.display="block";
+setTimeout(()=>{app.classList.add("showApp");},50);
+},500);
+
+}
+
+function showCalc(){
+calc.style.display="block";
+conv.style.display="none";
+}
+
+function showConv(){
+conv.style.display="block";
+calc.style.display="none";
+}
+
+function press(n){
+display.value+=n;
+}
+
+function calculate(){
+display.value=eval(display.value);
+}
+
+function clearDisplay(){
+display.value="";
+}
+
+function square(){
+display.value=display.value*display.value;
+}
+
+function sqrt(){
+display.value=Math.sqrt(display.value);
+}
+
+function percent(){
+display.value=display.value/100;
+}
+
+function convert(){
+
+let amount=document.getElementById("amount").value;
+let type=document.getElementById("type").value;
+
+let rate=1300;
+let result;
+
+if(type=="iqd_usd"){
+result=amount/rate+" USD";
+}else{
+result=amount*rate+" IQD";
+}
+
+document.getElementById("result").innerHTML=result;
+
+}
+
+function darkMode(){
+document.body.classList.toggle("dark");
+}
+
+</script>
+
+</body>
+</html>
